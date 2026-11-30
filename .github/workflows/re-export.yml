@@ -1,17 +1,28 @@
 name: Scheduled Zotero Re-export
 
-# Manually trigger building (workflow_dispatch) only until a CI-produced refresh diff has been
-# reviewed. Do not add cron/push easily, as a bad snapshot could ship into
-# betmas-data. After a good manual run, one could add schedule: e.g.:
-# cron: "0 6 * * 1".
+# Weekly cron + manual dispatch. A successful diff commits to master and
+# dispatches bibliography-updated (data image). Bad snapshots can ship into
+# betmas-data — watch the first few scheduled runs.
+#
+# Timing (UTC), chosen to clear other BetMas-family crons:
+#   Sun–Sat 23:30  betmas-e2e Test against Container
+#   Mon     00:00  this re-export  ← here
+#   daily   01:00  betmas-e2e Bibliography coverage
+#   Mon     01:30  BetMas Build Data Base Image (weekly; also gets
+#                  bibliography-updated from this job when there is a diff)
+#   daily   02:30  betmas-e2e benchmarks
+#   Mon     04:00  BetMas place-labels / e2e lighthouse
+#   Mon     05:30  betmas-e2e a11y
 #
 # Commits here use GITHUB_TOKEN, which does not trigger push workflows
 # (see notify-betmas.yml). After a successful push, we therefore dispatch the
-# bibliography-updated event (see notify-betmas.yml) ourselves, by using DEPLOY_PAT — same payload as
-# notify-betmas.yml. In case of human/PR pushes to master, there is still the need to go through notify-betmas.yml.
+# bibliography-updated event ourselves with DEPLOY_PAT. Human/PR pushes to
+# master still go through notify-betmas.yml.
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 1"
 
 permissions:
   contents: write

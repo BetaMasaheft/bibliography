@@ -47,7 +47,7 @@ Cached HTML is citeproc-js + local CSL + `en-GB`, not Zotero's server-side CSL. 
 
 New citation XML files must land in the bibliography package **and** be jarred by BetMas `data.Dockerfile`. Merge/rebuild order: bibliography → BetMas data image → BetMasWeb cache callers.
 
-Push to `master` triggers `notify-betmas.yml` (`bibliography-updated` → BetMas). Re-export itself is still `workflow_dispatch` only (`re-export.yml`) until a CI-produced refresh diff has been reviewed and a schedule is added deliberately.
+Push to `master` triggers `notify-betmas.yml` (`bibliography-updated` → BetMas). Re-export (`re-export.yml`) runs weekly **Monday 00:00 UTC** (plus `workflow_dispatch`): after the nightly container e2e (23:30) and before Bibliography coverage (01:00) and BetMas’s weekly data-image cron (01:30). A diff also dispatches `bibliography-updated` immediately.
 
 ## CSL (not installed into eXist)
 
