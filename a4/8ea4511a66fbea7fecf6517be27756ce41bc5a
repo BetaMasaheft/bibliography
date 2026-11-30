@@ -1,0 +1,21 @@
+README.md
+  s_b9450a356bc06f::t_f540da036803c3 50
+.github/workflows/re-export.yml
+  s_b9450a356bc06f::t_bf6795783c4ce2 3-15,19-20,24-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a48ea4511a66fbea7fecf6517be27756ce41bc5a",
+  "prompts": {},
+  "sessions": {
+    "s_b9450a356bc06f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "1bd97766-acd4-49d3-bb31-b1719f9da3e6",
+        "model": "default"
+      },
+      "human_author": "duncdrum <d.paterson@me.com>"
+    }
+  }
+}
